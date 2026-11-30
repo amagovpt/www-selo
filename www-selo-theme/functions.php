@@ -9,10 +9,12 @@ function ama_scripts()
     $the_theme = wp_get_theme();
     $theme_version = $the_theme->get('Version');
 
-    wp_enqueue_style('bootstrap-5-css', '//cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css', array(), '5.0.2');
+    // Bootstrap e fonte alojados no tema (sem CDN).
+    wp_enqueue_style('ama-noto-sans', get_template_directory_uri() . '/fonts/noto-sans/noto-sans.css', array(), '5.1.1');
+    wp_enqueue_style('bootstrap-5-css', get_template_directory_uri() . '/vendor/bootstrap/bootstrap.min.css', array(), '5.0.2');
     wp_enqueue_style('ama-style', get_stylesheet_uri(), array(), $theme_version);
 
-    wp_enqueue_script('bootstrap-5-js-bundle', '//cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js', array(), '5.0.2');
+    wp_enqueue_script('bootstrap-5-js-bundle', get_template_directory_uri() . '/vendor/bootstrap/bootstrap.bundle.min.js', array(), '5.0.2');
     wp_enqueue_script('ama-scripts', get_template_directory_uri() . '/js/scripts.js', array('jquery'), $theme_version);
 }
 add_action('wp_enqueue_scripts', 'ama_scripts');
