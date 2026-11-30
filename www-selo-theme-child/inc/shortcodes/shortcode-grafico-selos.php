@@ -63,7 +63,7 @@ function grafico_selos_cb( $attrs ): ?string {
 
     wp_enqueue_script(
         'chartJS',
-        'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
+        get_stylesheet_directory_uri() . '/assets/vendor/chart.js/chart.umd.min.js',
         [],
         '4.4.1',
         true

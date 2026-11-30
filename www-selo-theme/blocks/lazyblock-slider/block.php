@@ -38,5 +38,5 @@
 </div>
 
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<?php wp_print_scripts('jquery'); // jQuery do WordPress (sem CDN), usado pelo slider.js ?>
 <script src="<?php echo get_template_directory_uri(); ?>/custom-slider/slider.js"></script>
